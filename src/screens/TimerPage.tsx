@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   Alert,
 } from 'react-native';
@@ -11,6 +10,7 @@ import { useBoxingTimer } from '../context/BoxingTimerContext';
 import { soundService } from '../utils/audio';
 import { hapticsService } from '../utils/haptics';
 import { SummaryModal } from '../components/SummaryModal';
+import { styles } from './TimerPage.styles';
 
 interface TimerPageProps {
   onNavigateToSetup: () => void;
@@ -178,7 +178,7 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
 
   const handleBackToSetup = () => {
     if (isRunning) {
-      Alert.alert('Pause & Exit Training?', 'Are you sure you want to stop your session?', [
+      Alert.alert('Exit Training?', 'Are you sure you want to stop your session?', [
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Exit Workout',
@@ -223,12 +223,12 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
     themeBg = '#2c0b0e';
     cardBg = '#d63031';
     accentColor = '#ff7675';
-    phaseLabel = `🥊 ROUND ${currentRound}`;
+    phaseLabel = `ROUND ${currentRound}`;
   } else if (phase === 'REST') {
     themeBg = '#062c24';
     cardBg = '#00b894';
     accentColor = '#55efc4';
-    phaseLabel = '⏸️ REST BREAK';
+    phaseLabel = 'REST';
   }
 
   // Calculate Progress Percentage
@@ -236,8 +236,8 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
     phase === 'PREPARE'
       ? settings.prepareDuration
       : phase === 'ROUND'
-      ? settings.roundDuration
-      : settings.restDuration;
+        ? settings.roundDuration
+        : settings.restDuration;
 
   const progressPercentage = Math.min(100, Math.max(0, ((maxDuration - timeLeft) / maxDuration) * 100));
 
@@ -269,18 +269,20 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
       {/* Round & Phase Information */}
       <View style={styles.phaseInfoContainer}>
         <Text style={styles.roundTrackerText}>
-          Round {currentRound} of {settings.rounds}
+          {currentRound} of {settings.rounds}
         </Text>
         <Text style={[styles.phaseTitleText, { color: isWarningActive ? '#f1c40f' : '#fff' }]}>
           {phaseLabel}
         </Text>
       </View>
 
-      {/* Giant Clock Circle */}
+      {/* Giant Digital Clock Section */}
       <View style={styles.timerCenterSection}>
-        <View style={[styles.timerCircle, { backgroundColor: cardBg }]}>
-          <Text style={styles.clockText}>{formatTime(timeLeft)}</Text>
-          {isWarningActive && <Text style={styles.warningSubText}>10s WARNING</Text>}
+        <View style={[styles.digitalClockCard, { backgroundColor: cardBg }]}>
+          <View style={styles.digitalClockContainer}>
+            <Text style={styles.clockBackgroundText}>88:88</Text>
+            <Text style={styles.clockText}>{formatTime(timeLeft)}</Text>
+          </View>
         </View>
       </View>
 
@@ -306,7 +308,7 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
           onPress={handleReset}
           activeOpacity={0.8}
         >
-          <Text style={styles.controlBtnText}>↻ Reset</Text>
+          <Text style={styles.controlBtnText}>↻</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -314,7 +316,7 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
           onPress={handleTogglePlayPause}
           activeOpacity={0.85}
         >
-          <Text style={styles.mainPlayBtnText}>{isRunning ? '⏸ PAUSE' : '▶ START'}</Text>
+          <Text style={styles.mainPlayBtnText}>{isRunning ? 'PAUSE' : 'START'}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -322,7 +324,7 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
           onPress={handleSkipPhase}
           activeOpacity={0.8}
         >
-          <Text style={styles.controlBtnText}>Skip ⏭</Text>
+          <Text style={styles.controlBtnText}>Skip</Text>
         </TouchableOpacity>
       </View>
 
@@ -340,149 +342,3 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 50,
-    paddingHorizontal: 20,
-  },
-  header: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  backButton: {
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 20,
-  },
-  backButtonText: {
-    color: '#fff',
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  headerRightControls: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  iconToggle: {
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 16,
-  },
-  iconToggleActive: {
-    backgroundColor: 'rgba(255,255,255,0.25)',
-  },
-  iconToggleText: {
-    fontSize: 18,
-  },
-  phaseInfoContainer: {
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  roundTrackerText: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: 'rgba(255,255,255,0.7)',
-    letterSpacing: 1.5,
-    textTransform: 'uppercase',
-    marginBottom: 4,
-  },
-  phaseTitleText: {
-    fontSize: 34,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
-  timerCenterSection: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginVertical: 10,
-  },
-  timerCircle: {
-    width: 290,
-    height: 290,
-    borderRadius: 145,
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.4,
-    shadowRadius: 24,
-    elevation: 12,
-    borderWidth: 4,
-    borderColor: 'rgba(255,255,255,0.2)',
-  },
-  clockText: {
-    fontSize: 82,
-    fontWeight: '900',
-    color: '#fff',
-    fontVariant: ['tabular-nums'],
-    letterSpacing: -2,
-  },
-  warningSubText: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#f1c40f',
-    marginTop: 4,
-    letterSpacing: 1.5,
-  },
-  progressContainer: {
-    width: '90%',
-    marginVertical: 10,
-  },
-  progressBarBg: {
-    height: 10,
-    backgroundColor: 'rgba(0,0,0,0.3)',
-    borderRadius: 5,
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: '100%',
-    borderRadius: 5,
-  },
-  controlsBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    width: '100%',
-    paddingHorizontal: 10,
-  },
-  controlBtn: {
-    backgroundColor: 'rgba(255,255,255,0.15)',
-    paddingVertical: 14,
-    paddingHorizontal: 18,
-    borderRadius: 16,
-    minWidth: 85,
-    alignItems: 'center',
-  },
-  controlBtnText: {
-    color: '#fff',
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  mainPlayBtn: {
-    paddingVertical: 18,
-    paddingHorizontal: 36,
-    borderRadius: 20,
-    minWidth: 150,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 6,
-  },
-  mainPlayBtnText: {
-    color: '#fff',
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
-  resetBtn: {},
-  skipBtn: {},
-});

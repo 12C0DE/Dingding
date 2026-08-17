@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   TouchableOpacity,
   ScrollView,
   Switch,
@@ -12,6 +11,7 @@ import {
 import { useBoxingTimer, PRESET_ROUTINES, PresetRoutine, WorkoutLog } from '../context/BoxingTimerContext';
 import { soundService } from '../utils/audio';
 import { hapticsService } from '../utils/haptics';
+import { styles } from './SetupPage.styles';
 
 interface SetupPageProps {
   onNavigateToTimer: () => void;
@@ -66,7 +66,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
       hapticsEnabled,
     });
     if (soundEnabled) {
-      soundService.playBeepHigh().catch(() => {});
+      soundService.playBeepHigh().catch(() => { });
     }
     onNavigateToTimer();
   };
@@ -90,7 +90,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerTop}>
-          <Text style={styles.logoTitle}>DING DING</Text>
+          <Text style={styles.logoTitle}>Round 12</Text>
           <TouchableOpacity
             style={styles.historyButton}
             onPress={() => setShowHistoryModal(true)}
@@ -98,7 +98,6 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
             <Text style={styles.historyButtonText}>📜 History ({workoutHistory.length})</Text>
           </TouchableOpacity>
         </View>
-        <Text style={styles.subtitle}>Boxing & HIIT Interval Timer</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -230,7 +229,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
         <View style={styles.sectionContainer}>
           <Text style={styles.sectionTitle}>SETTINGS & SOUNDS</Text>
           <View style={styles.toggleRow}>
-            <Text style={styles.toggleLabel}>🔔 Sound Effects (Boxing Bell & Beeps)</Text>
+            <Text style={styles.toggleLabel}>🔔 Sound Effects</Text>
             <Switch
               value={soundEnabled}
               onValueChange={setSoundEnabled}
@@ -261,7 +260,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
 
         {/* Start Training Button */}
         <TouchableOpacity style={styles.startButton} onPress={handleStartTimer} activeOpacity={0.85}>
-          <Text style={styles.startButtonText}>START TRAINING 🥊</Text>
+          <Text style={styles.startButtonText}>START TRAINING</Text>
         </TouchableOpacity>
       </ScrollView>
 
@@ -317,277 +316,3 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0f0f1e',
-  },
-  header: {
-    paddingTop: 54,
-    paddingHorizontal: 20,
-    paddingBottom: 16,
-    backgroundColor: '#16162a',
-    borderBottomWidth: 1,
-    borderBottomColor: '#262646',
-  },
-  headerTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  logoTitle: {
-    fontSize: 28,
-    fontWeight: '900',
-    color: '#e94560',
-    letterSpacing: 2,
-  },
-  subtitle: {
-    fontSize: 13,
-    color: '#a0a5b5',
-    marginTop: 4,
-    fontWeight: '500',
-  },
-  historyButton: {
-    backgroundColor: '#262646',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-  },
-  historyButtonText: {
-    color: '#fff',
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  scrollContent: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-  sectionContainer: {
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#6c7293',
-    letterSpacing: 1.2,
-    marginBottom: 12,
-  },
-  presetsScrollView: {
-    marginHorizontal: -4,
-  },
-  presetCard: {
-    backgroundColor: '#1a1a36',
-    borderRadius: 16,
-    padding: 16,
-    marginHorizontal: 4,
-    width: 170,
-    borderWidth: 1.5,
-    borderColor: '#2d2d54',
-  },
-  presetCardSelected: {
-    borderColor: '#e94560',
-    backgroundColor: '#281a36',
-  },
-  presetName: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#fff',
-    marginBottom: 4,
-  },
-  presetNameSelected: {
-    color: '#e94560',
-  },
-  presetDesc: {
-    fontSize: 12,
-    color: '#8b8fa8',
-  },
-  controlRow: {
-    backgroundColor: '#1a1a36',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#262646',
-  },
-  controlLabel: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#fff',
-  },
-  controlValueDetail: {
-    fontSize: 12,
-    color: '#8b8fa8',
-    marginTop: 2,
-  },
-  stepperContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#0f0f1e',
-    borderRadius: 12,
-    padding: 4,
-  },
-  stepperBtn: {
-    backgroundColor: '#282848',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    minWidth: 44,
-    alignItems: 'center',
-  },
-  stepperBtnText: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  stepperValue: {
-    color: '#fff',
-    fontSize: 15,
-    fontWeight: '800',
-    paddingHorizontal: 12,
-    minWidth: 50,
-    textAlign: 'center',
-  },
-  toggleRow: {
-    backgroundColor: '#1a1a36',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#262646',
-  },
-  toggleLabel: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#fff',
-  },
-  summaryCard: {
-    backgroundColor: '#16162a',
-    borderRadius: 18,
-    padding: 20,
-    marginBottom: 24,
-    borderWidth: 1,
-    borderColor: '#e9456040',
-  },
-  summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  summaryLabel: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#a0a5b5',
-  },
-  summaryTimeText: {
-    fontSize: 28,
-    fontWeight: '900',
-    color: '#e94560',
-  },
-  summaryProjected: {
-    fontSize: 13,
-    color: '#8b8fa8',
-    marginTop: 6,
-    textAlign: 'right',
-    fontWeight: '500',
-  },
-  startButton: {
-    backgroundColor: '#e94560',
-    borderRadius: 18,
-    paddingVertical: 18,
-    alignItems: 'center',
-    shadowColor: '#e94560',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.4,
-    shadowRadius: 16,
-    elevation: 8,
-  },
-  startButtonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.85)',
-    justifyContent: 'flex-end',
-  },
-  modalCard: {
-    backgroundColor: '#16162a',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    padding: 24,
-    maxHeight: '80%',
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: '#fff',
-  },
-  modalCloseText: {
-    color: '#e94560',
-    fontSize: 15,
-    fontWeight: '700',
-  },
-  emptyHistory: {
-    paddingVertical: 40,
-    alignItems: 'center',
-  },
-  emptyHistoryText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '700',
-    marginBottom: 6,
-  },
-  emptyHistorySub: {
-    color: '#8b8fa8',
-    fontSize: 13,
-  },
-  historyCard: {
-    backgroundColor: '#1a1a36',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 10,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  historyDate: {
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  historyRounds: {
-    color: '#8b8fa8',
-    fontSize: 12,
-    marginTop: 2,
-  },
-  historyTime: {
-    color: '#e94560',
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  clearButton: {
-    marginTop: 16,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  clearButtonText: {
-    color: '#8b8fa8',
-    fontSize: 14,
-    fontWeight: '600',
-  },
-});

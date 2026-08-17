@@ -1,0 +1,82 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.85)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  card: {
+    width: '100%',
+    maxWidth: 380,
+    backgroundColor: '#16213e',
+    borderRadius: 24,
+    padding: 28,
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: '#e94560',
+    shadowColor: '#e94560',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.4,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  emoji: {
+    fontSize: 54,
+    marginBottom: 12,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: '900',
+    color: '#fff',
+    letterSpacing: 1.5,
+    marginBottom: 4,
+    textAlign: 'center',
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#a0a5b5',
+    marginBottom: 24,
+    textAlign: 'center',
+  },
+  statsContainer: {
+    width: '100%',
+    marginBottom: 28,
+    gap: 12,
+  },
+  statBox: {
+    backgroundColor: '#0f3460',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+  },
+  statValue: {
+    fontSize: 22,
+    fontWeight: '800',
+    color: '#e94560',
+    marginBottom: 2,
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#c5cae9',
+    fontWeight: '600',
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+  },
+  button: {
+    width: '100%',
+    backgroundColor: '#e94560',
+    paddingVertical: 16,
+    borderRadius: 14,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+  },
+});
