@@ -23,16 +23,12 @@ export const SummaryModal: React.FC<SummaryModalProps> = ({
     return `${mins}m ${secs}s`;
   };
 
-  // Rough estimation: ~11 calories per minute of boxing workout
-  const estimatedCalories = Math.round((totalDurationSeconds / 60) * 11);
-
   return (
     <Modal visible={visible} animationType="slide" transparent>
       <View style={styles.overlay}>
         <View style={styles.card}>
-          <Text style={styles.emoji}>🏆 🥊</Text>
           <Text style={styles.title}>WORKOUT COMPLETE!</Text>
-          <Text style={styles.subtitle}>Great effort in the ring today!</Text>
+          {/* <Text style={styles.subtitle}>Great effort in the ring today!</Text> */}
 
           <View style={styles.statsContainer}>
             <View style={styles.statBox}>
@@ -43,11 +39,6 @@ export const SummaryModal: React.FC<SummaryModalProps> = ({
             <View style={styles.statBox}>
               <Text style={styles.statValue}>{formatTime(totalDurationSeconds)}</Text>
               <Text style={styles.statLabel}>Total Time</Text>
-            </View>
-
-            <View style={styles.statBox}>
-              <Text style={styles.statValue}>~{estimatedCalories} kcal</Text>
-              <Text style={styles.statLabel}>Est. Calories</Text>
             </View>
           </View>
 
