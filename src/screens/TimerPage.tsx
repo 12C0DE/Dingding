@@ -238,8 +238,8 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
       : phase === 'ROUND'
         ? settings.roundDuration
         : settings.restDuration;
-
-  const progressPercentage = Math.min(100, Math.max(0, ((maxDuration - timeLeft) / maxDuration) * 100));
+        
+  const progressPercentage = Math.round(Math.min(100, Math.max(0, ((maxDuration - (timeLeft - 1)) / maxDuration) * 100)));
 
   return (
     <View style={[styles.container, { backgroundColor: themeBg }]}>
