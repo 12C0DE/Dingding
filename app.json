@@ -1,6 +1,7 @@
 {
   "expo": {
     "name": "Dingding",
+    "name": "Round 12",
     "slug": "Dingding",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -15,6 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.12code.Dingding",
+      "buildNumber": "1",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }

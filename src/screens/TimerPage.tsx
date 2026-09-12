@@ -11,6 +11,8 @@ import { soundService } from '../utils/audio';
 import { hapticsService } from '../utils/haptics';
 import { SummaryModal } from '../components/SummaryModal';
 import { styles } from './TimerPage.styles';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 interface TimerPageProps {
   onNavigateToSetup: () => void;
@@ -254,14 +256,23 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
             style={[styles.iconToggle, soundEnabled && styles.iconToggleActive]}
             onPress={() => setSoundEnabled(!soundEnabled)}
           >
-            <Text style={styles.iconToggleText}>{soundEnabled ? '🔔' : '🔕'}</Text>
+            {/* <Text style={styles.iconToggleText}>{soundEnabled ? '🔔' : '🔕'}</Text> */}
+            <FontAwesome
+              name={soundEnabled ? 'bell' : 'bell-slash'}
+              size={24}
+              color={'#ccc'}
+            />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={[styles.iconToggle, hapticsEnabled && styles.iconToggleActive]}
             onPress={() => setHapticsEnabled(!hapticsEnabled)}
           >
-            <Text style={styles.iconToggleText}>{hapticsEnabled ? '📳' : '📴'}</Text>
+            <MaterialCommunityIcons
+              name={hapticsEnabled ? 'vibrate' : 'vibrate-off'}
+              size={24}
+              color={'#ccc'}
+            />
           </TouchableOpacity>
         </View>
       </View>

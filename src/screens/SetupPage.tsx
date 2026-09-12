@@ -12,6 +12,8 @@ import { useBoxingTimer, PRESET_ROUTINES, PresetRoutine, WorkoutLog } from '../c
 import { soundService } from '../utils/audio';
 import { hapticsService } from '../utils/haptics';
 import { styles } from './SetupPage.styles';
+import Foundation from '@expo/vector-icons/Foundation';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 interface SetupPageProps {
   onNavigateToTimer: () => void;
@@ -61,7 +63,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
       rounds: Math.max(1, rounds),
       roundDuration: Math.max(5, roundDuration),
       restDuration: Math.max(0, restDuration),
-      prepareDuration: Math.max(0, prepareDuration),
+      prepareDuration: 0,
       soundEnabled,
       hapticsEnabled,
     });
@@ -95,7 +97,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
             style={styles.historyButton}
             onPress={() => setShowHistoryModal(true)}
           >
-            <Text style={styles.historyButtonText}>📜 History ({workoutHistory.length})</Text>
+            <Text style={styles.historyButtonText}>History ({workoutHistory.length})</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -136,7 +138,6 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
           <View style={styles.controlRow}>
             <View>
               <Text style={styles.controlLabel}>Rounds</Text>
-              <Text style={styles.controlValueDetail}>{rounds} Total Rounds</Text>
             </View>
             <View style={styles.stepperContainer}>
               <TouchableOpacity
@@ -159,7 +160,6 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
           <View style={styles.controlRow}>
             <View>
               <Text style={styles.controlLabel}>Round Duration</Text>
-              <Text style={styles.controlValueDetail}>{formatMinSec(roundDuration)} per round</Text>
             </View>
             <View style={styles.stepperContainer}>
               <TouchableOpacity
@@ -182,7 +182,6 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
           <View style={styles.controlRow}>
             <View>
               <Text style={styles.controlLabel}>Rest Duration</Text>
-              <Text style={styles.controlValueDetail}>{formatMinSec(restDuration)} rest break</Text>
             </View>
             <View style={styles.stepperContainer}>
               <TouchableOpacity
@@ -200,36 +199,15 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
               </TouchableOpacity>
             </View>
           </View>
-
-          {/* Prepare Duration Stepper */}
-          <View style={styles.controlRow}>
-            <View>
-              <Text style={styles.controlLabel}>Prepare Countdown</Text>
-              <Text style={styles.controlValueDetail}>{prepareDuration}s warmup</Text>
-            </View>
-            <View style={styles.stepperContainer}>
-              <TouchableOpacity
-                style={styles.stepperBtn}
-                onPress={() => setPrepareDuration(Math.max(0, prepareDuration - 5))}
-              >
-                <Text style={styles.stepperBtnText}>-5s</Text>
-              </TouchableOpacity>
-              <Text style={styles.stepperValue}>{prepareDuration}s</Text>
-              <TouchableOpacity
-                style={styles.stepperBtn}
-                onPress={() => setPrepareDuration(prepareDuration + 5)}
-              >
-                <Text style={styles.stepperBtnText}>+5s</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
         </View>
 
         {/* Audio & Haptic Options */}
         <View style={styles.sectionContainer}>
-          <Text style={styles.sectionTitle}>SETTINGS & SOUNDS</Text>
           <View style={styles.toggleRow}>
-            <Text style={styles.toggleLabel}>🔔 Sound Effects</Text>
+            <View style={styles.iconLabel}>
+              <Foundation name="sound" size={24} color="white" />
+              <Text style={styles.toggleLabel}>Sounds</Text>
+            </View>
             <Switch
               value={soundEnabled}
               onValueChange={setSoundEnabled}
@@ -239,7 +217,10 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
           </View>
 
           <View style={styles.toggleRow}>
-            <Text style={styles.toggleLabel}>📳 Haptic Vibration</Text>
+            <View style={styles.iconLabel}>
+              <MaterialCommunityIcons name="vibrate" size={24} color="white" />
+              <Text style={styles.toggleLabel}>Haptic Vibration</Text>
+            </View>
             <Switch
               value={hapticsEnabled}
               onValueChange={setHapticsEnabled}
@@ -269,7 +250,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Workout History 📜</Text>
+              <Text style={styles.modalTitle}>History</Text>
               <TouchableOpacity onPress={() => setShowHistoryModal(false)}>
                 <Text style={styles.modalCloseText}>✕ Close</Text>
               </TouchableOpacity>

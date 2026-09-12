@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
   controlRow: {
     backgroundColor: '#1a1a36',
     borderRadius: 16,
-    padding: 16,
+    padding: 10,
     marginBottom: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -136,8 +136,8 @@ export const styles = StyleSheet.create({
   toggleRow: {
     backgroundColor: '#1a1a36',
     borderRadius: 16,
-    padding: 16,
-    marginBottom: 10,
+    padding: 10,
+    marginBottom: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -153,8 +153,8 @@ export const styles = StyleSheet.create({
   summaryCard: {
     backgroundColor: '#16162a',
     borderRadius: 18,
-    padding: 20,
-    marginBottom: 24,
+    padding: 16,
+    marginBottom: 16,
     borderWidth: 1,
     borderColor: '#e9456040',
   },
@@ -273,4 +273,9 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
+  iconLabel: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8
+  }
 });
