@@ -12,8 +12,8 @@ import { useBoxingTimer, PRESET_ROUTINES, PresetRoutine, WorkoutLog } from '../c
 import { soundService } from '../utils/audio';
 import { hapticsService } from '../utils/haptics';
 import { styles } from './SetupPage.styles';
-import Foundation from '@expo/vector-icons/Foundation';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 interface SetupPageProps {
   onNavigateToTimer: () => void;
@@ -151,7 +151,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
                 style={styles.stepperBtn}
                 onPress={() => setRounds(Math.min(50, rounds + 1))}
               >
-                <Text style={styles.stepperBtnText}>+</Text>
+                <Text style={styles.stepperBtnText}>+</Text
               </TouchableOpacity>
             </View>
           </View>
@@ -159,7 +159,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
           {/* Round Duration Stepper */}
           <View style={styles.controlRow}>
             <View>
-              <Text style={styles.controlLabel}>Round Duration</Text>
+              <Text style={styles.controlLabel}>Duration</Text>
             </View>
             <View style={styles.stepperContainer}>
               <TouchableOpacity
@@ -205,7 +205,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onNavigateToTimer }) => {
         <View style={styles.sectionContainer}>
           <View style={styles.toggleRow}>
             <View style={styles.iconLabel}>
-              <Foundation name="sound" size={24} color="white" />
+              <FontAwesome name="bell" size={22} color="white" />
               <Text style={styles.toggleLabel}>Sounds</Text>
             </View>
             <Switch

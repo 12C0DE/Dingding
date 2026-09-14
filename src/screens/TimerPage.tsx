@@ -256,7 +256,6 @@ export const TimerPage: React.FC<TimerPageProps> = ({ onNavigateToSetup }) => {
             style={[styles.iconToggle, soundEnabled && styles.iconToggleActive]}
             onPress={() => setSoundEnabled(!soundEnabled)}
           >
-            {/* <Text style={styles.iconToggleText}>{soundEnabled ? '🔔' : '🔕'}</Text> */}
             <FontAwesome
               name={soundEnabled ? 'bell' : 'bell-slash'}
               size={24}
